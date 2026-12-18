@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Акустический анализатор</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Акустический анализатор</h1>
+    <div class="workspace">
+      <form id="controls">
+        <h2>Запись</h2>
+        <label for="file">Файл WAV · до 8 МиБ</label>
+        <input type="file" id="file" accept=".wav,audio/wav">
+        <button type="button" class="secondary" id="demo">Открыть пример</button>
+        <audio id="player" controls aria-label="Прослушать запись"></audio>
+        <fieldset>
+          <legend>Фрагмент</legend>
+          <div class="range">
+            <label>Начало, с<input id="start" type="number" min="0" step="any" value="0" required></label>
+            <label>Конец, с<input id="stop" type="number" min="0" step="any" placeholder="До конца"></label>
+          </div>
+        </fieldset>
+        <label for="mode">Вид анализа</label>
+        <select id="mode">
+          <option value="spectrum">Амплитудный спектр</option>
+          <option value="spectrogram">Спектрограмма</option>
+        </select>
+        <button type="submit" id="run">Построить графики</button>
+      </form>
+      <section class="display" aria-label="Результат анализа">
+        <h2 id="name">Графики записи</h2>
+        <p id="status" role="status"></p>
+        <img id="chart" alt="Форма сигнала с выделенным фрагментом и результат его частотного анализа" hidden>
+        <p id="peaks" hidden></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

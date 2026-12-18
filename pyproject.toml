@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wav-acoustic-analyzer"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7"]
+description = "Акустический анализатор WAV-записей"
+
+[project.gui-scripts]
+wav-analyzer = "main:main"
+
+[tool.setuptools]
+packages = ["acoustics"]
+py-modules = ["main"]
